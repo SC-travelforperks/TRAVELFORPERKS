@@ -3,6 +3,7 @@ import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 import '../src/styles/index.css'
 import { Toaster } from '../src/app/components/ui/sonner'
+import { youtubeHref } from '@/lib/social'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID
 
@@ -20,7 +21,7 @@ const organizationSchema = {
   sameAs: [
     'https://www.instagram.com/travelforperks/',
     'https://x.com/travelforperks',
-    'https://www.youtube.com/@DreamDestination1',
+    youtubeHref,
   ],
   contactPoint: {
     '@type': 'ContactPoint',

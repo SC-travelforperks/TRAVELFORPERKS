@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MessageCircle, Clock } from "lucide-react";
 import { InternalPageShell } from "@/app/components/InternalPageShell";
 import { XIcon, InstagramIcon, YouTubeIcon } from "@/app/components/icons";
+import { youtubeHandle, youtubeHref } from "@/lib/social";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -107,8 +108,8 @@ export default function ContactUsPage() {
             <ContactCard
               icon={<YouTubeIcon className="h-5 w-5" style={{ color: "#ff0000" }} />}
               label="YouTube"
-              value="@DreamDestination1"
-              href="https://www.youtube.com/@DreamDestination1"
+              value={youtubeHandle}
+              href={youtubeHref}
               external
             />
 

@@ -4,11 +4,15 @@ import Image from 'next/image'
 import { useInView } from './useInView'
 import { XIcon, InstagramIcon, YouTubeIcon, WhatsAppIcon } from './icons'
 import { trackEvent } from '@/lib/analytics'
+import { youtubeHref } from '@/lib/social'
 
 const instagramHref = 'https://www.instagram.com/travelforperks/'
 const xHref = 'https://x.com/travelforperks'
-const youtubeHref = 'https://www.youtube.com/@DreamDestination1'
 const whatsappHref = 'https://wa.me/919899889476'
+
+const offices = [
+  { name: 'India Office', address: 'Jaypee Greens, Greater Noida.' },
+]
 
 export function Footer({ onPlanClick }: { onPlanClick: () => void }) {
   const { ref, inView } = useInView()
@@ -103,6 +107,11 @@ export function Footer({ onPlanClick }: { onPlanClick: () => void }) {
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" onClick={() => trackEvent('whatsapp_click', { source: 'footer' })} className="text-primary-foreground/60 transition-colors hover:text-primary-foreground">
                   <WhatsAppIcon className="h-5 w-5" />
                 </a>
+              </div>
+              <div className="mt-5 space-y-3 text-sm text-primary-foreground/60" style={{ fontFamily: "'Inter', sans-serif" }}>
+                {offices.map(({ name, address }) => (
+                  <address key={name} className="not-italic">{name}: {address}</address>
+                ))}
               </div>
             </div>
           </div>
